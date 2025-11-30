@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Қазақ Жыраулары Поэзиясы</title>
+    <style>
+        :root {
+            --qogam-color: #8B4513;
+            --altin-color: #D4AF37;
+            --step-color: #2E8B57;
+            --background-color: #F5F5DC;
+            --text-color: #333;
+            --white: #fff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--qogam-color), var(--altin-color));
+            color: var(--white);
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 5px solid var(--step-color);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--step-color);
+            padding: 15px 0;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 40px 0;
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--qogam-color);
+            font-size: 2rem;
+            border-bottom: 2px solid var(--altin-color);
+            padding-bottom: 10px;
+        }
+        
+        /* Home Page */
+        .hero {
+            background: url('https://via.placeholder.com/1200x600') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--altin-color);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--qogam-color);
+        }
+        
+        .features {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .feature {
+            flex: 1;
+            min-width: 300px;
+            margin: 15px;
+            padding: 20px;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .feature i {
+            font-size: 3rem;
+            color: var(--step-color);
+            margin-bottom: 15px;
+        }
+        
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .poet-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .poet-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .poet-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .poet-info {
+            padding: 15px;
+        }
+        
+        .poet-info h3 {
+            color: var(--qogam-color);
+            margin-bottom: 10px;
+        }
+        
+        /* Poems Collection */
+        .poems-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .poem-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .poem-title {
+            color: var(--qogam-color);
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--altin-color);
+            padding-bottom: 10px;
+        }
+        
+        .poem-text {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        .audio-player {
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        /* Videos & Animations */
+        .media-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 20px;
+        }
+        
+        .media-item {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .media-item video, .media-item iframe {
+            width: 100%;
+            height: 250px;
+        }
+        
+        .media-info {
+            padding: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--qogam-color);
+            color: var(--white);
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 300px;
+            margin: 15px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: var(--altin-color);
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 5px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .features {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">ЖЫРАУЛАР ПОЭЗИЯСЫ</div>
+            <div class="tagline">Ұлттық мінездің рухани айнасы</div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#home">Басты бет</a></li>
+                <li><a href="#gallery">Жыраулар</a></li>
+                <li><a href="#poems">Толғаулар</a></li>
+                <li><a href="#media">Бейнелер</a></li>
+                <li><a href="#about">Біз туралы</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Home Page Section -->
+    <section id="home">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Қазақ жыраулары Поэзиясы</h1>
+                <p>Халықтың рухани байлығы, ұлттық мінездің айнасы</p>
+                <a href="#gallery" class="btn">Жыраулармен танысу</a>
+            </div>
+        </div>
+        
+        <div class="container">
+            <h2>Жыраулық поэзияның ұлттық мінездегі орны</h2>
+            <p>Қазақ жырауларының поэзиясы - біздің ұлтымыздың рухани қазынасы. Олардың шығармалары арқылы біз қазақ халқының тарихын, мәдениетін, дүниетанымын және ұлттық мінезін тереңірек түсіне аламыз.</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <i>📚</i>
+                    <h3>Тарихи мұра</h3>
+                    <p>Жыраулар поэзиясы қазақ халқының тарихи тәжірибесін, күрестерін және жеңістерін бейнелейді.</p>
+                </div>
+                <div class="feature">
+                    <i>💭</i>
+                    <h3>Философиялық ойлар</h3>
+                    <p>Толғауларда терең философиялық ойлар, даналық кеңестер мен афоризмдер жиі кездеседі.</p>
+                </div>
+                <div class="feature">
+                    <i>🌱</i>
+                    <h3>Рухани тәрбие</h3>
+                    <p>Жыраулар шығармалары жаңа буынның рухани тәрбиесіне үлкен ықпал етеді.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <h2>Жыраулар галереясы</h2>
+            <div class="gallery">
+                <div class="poet-card">
+                    <img src="Ақтамберді САРЫҰЛЫ.png" alt="Ақтамберді Сарыұлы" class="poet-img">
+                    <div class="poet-info">
+                        <h3>Ақтамберді Сарыұлы</h3>
+                        <p>1675-1768 жж. өмір сүрген. Қол бастаған батыр, сөз бастаған шешен, жорықтың жалынды жырауы.</p>
+                        <a href="#" class="btn">Толығырақ</a>
+                    </div>
+                </div>
+                
+                <div class="poet-card">
+                    <img src="ЖИЕМБЕТ ЖЫРАУ.png" alt="Жиембет Бортоғашұлы" class="poet-img">
+                    <div class="poet-info">
+                        <h3>Жиембет Бортоғашұлы</h3>
+                        <p>XVII ғасырда өмір сүрген. "Еңсегей бойлы Ер Есім" толғауының авторы.</p>
+                        <a href="#" class="btn">Толығырақ</a>
+                    </div>
+                </div>
+                
+                <div class="poet-card">
+                    <img src="АСАНҚАЙҒЫ.png" alt="Асан Қайғы" class="poet-img">
+                    <div class="poet-info">
+                        <h3>Асан Қайғы</h3>
+                        <p>XIV-XV ғасырларда өмір сүрген. "Жәнібекке айтқаны" толғауының авторы.</p>
+                        <a href="#" class="btn">Толығырақ</a>
+                    </div>
+                </div>
+                
+                <div class="poet-card">
+                    <img src="Шалкиіз жырау Тіленшіұлы.png" alt="Қазтуған жырау" class="poet-img">
+                    <div class="poet-info">
+                        <h3>Қазтуған жырау</h3>
+                        <p>XV ғасырда өмір сүрген. Қазақ жыраулық поэзиясының негізін салушылардың бірі.</p>
+                        <a href="#" class="btn">Толығырақ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Poems Collection Section -->
+   <section id="poems">
+        <div class="container">
+            <h2>Толғаулар жинағы</h2>
+            <div class="poems-container">
+                <div class="poem-card">
+                    <h3 class="poem-title">"Қарағайға қарсы біткен бұтақпын"</h3>
+                    <p class="poem-author">Ақтамберді Сарыұлы</p>
+                    <div class="poem-text">
+                        <p>Торлаусыз өскен құланымын,</p>
+                        <p>Мезгілсіз жусап өлермін.</p>
+                        <p>Байраққа біткен құрақпын,</p>
+                        <p>Саусағым жерге түсірмен.</p>
+                        <p>Жапанға біткен теректін,</p>
+                        <p>Еңсемнен жел сокса да теңселмен.</p>
+                        <p>Қарағайға қарсы біткен бұтақпын,</p>
+                        <p>Балталасаң да айрылман.</p>
+                    </div>
+                    <audio controls class="audio-player">
+                        <source src="АҚТАМБЕРДІ.mp3" type="audio/mpeg">
+                        <source src="aktamberdi-karagay.ogg" type="audio/ogg">
+                        Сіздің браузеріңіз аудио элементін қолдамайды.
+                    </audio>
+                    <div class="poem-explanation">
+                        <h4>Түсіндірме:</h4>
+                        <p>Бұл өлең жолдарында Ақтамберді жырау өзін қарағайға қарсы біткен бұтаққа теңейді. Бұл оның тәуелсіз, қайсар және ешқандай қиындыққа бағынбайтын мінезін білдіреді.</p>
+                    </div>
+                </div>
+                
+                <div class="poem-card">
+                    <h3 class="poem-title">"Еңсегей бойлы Ер Есім"</h3>
+                    <p class="poem-author">Жиембет Бортоғашұлы</p>
+                    <div class="poem-text">
+                        <p>Менің ерлігімді сұрасаң,</p>
+                        <p>Жолбарыс пен аюдай.</p>
+                        <p>Өрлігімді сұрасаң,</p>
+                        <p>Жылқының асау тайындай.</p>
+                        <p>Зорлығымды сұрасаң,</p>
+                        <p>Бекіре мен жайындай.</p>
+                        <p>Беріктігім сұраса,</p>
+                        <p>Қарағай мен қайындай.</p>
+                    </div>
+                    <audio controls class="audio-player">
+                        <source src="Еңсегей бойлы ер есім.mp3" type="audio/mpeg">
+                        <source src="zhiembet-ersegey.ogg" type="audio/ogg">
+                        Сіздің браузеріңіз аудио элементін қолдамайды.
+                    </audio>
+                    <div class="poem-explanation">
+                        <h4>Түсіндірме:</h4>
+                        <p>Жиембет жырау өз қасиеттерін табиғаттағы күшті жануарлар мен өсімдіктерге теңеуді арқылы өзін сипаттайды. Бұл оның батылдығын, күшін және беріктігін көрсетеді.</p>
+                    </div>
+                </div>
+                
+                <div class="poem-card">
+                    <h3 class="poem-title">"Жәнібекке айтқаны"</h3>
+                    <p class="poem-author">Асан Қайғы</p>
+                    <div class="poem-text">
+                        <p>Суда жүрген ақ шортан</p>
+                        <p>Қарағай басын шалмай ма?</p>
+                        <p>Қилы-қилы заман болып,</p>
+                        <p>Қарағай басын шортан шалды.</p>
+                    </div>
+                    <audio controls class="audio-player">
+                        <source src="АСАНН.mp3" type="audio/mpeg">
+                        <source src="asan-kaygy-zhanibek.ogg" type="audio/ogg">
+                        Сіздің браузеріңіз аудио элементін қолдамайды.
+                    </audio>
+                    <div class="poem-explanation">
+                        <h4>Түсіндірме:</h4>
+                        <p>Асан Қайғы бұл өлең жолдарында қиын замандарда әдеттегі тәртіптің бұзылатынын, күтпеген оқиғалардың болуы мүмкін екенін білдіреді.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Videos & Animations Section -->
+    <section id="media">
+        <div class="container">
+            <h2>Бейнелер мен анимациялар</h2>
+            <div class="media-container">
+
+                <div class="media-item">
+                    <iframe src="Қазақ жырауларының тарихы». Ақтамберді жырау.mp4" frameborder="0" allowfullscreen></iframe>
+                    <div class="media-info">
+                        <h3>Ақтамберді жырау Сарыұлы</h3>
+                        <p>Қазақ жыраулары поэзиясының даму тарихына арналған қысқаша баяндама.</p>
+                    </div>
+                </div>
+                    
+                
+                <div class="media-item">
+                    <iframe src="Жыраулар.mp4" frameborder="0" allowfullscreen></iframe>
+                    <div class="media-info">
+                        <h3>Жыраулар тарихы</h3>
+                        <p> </p>
+                    </div>
+                </div>
+                
+                 <div class="media-item">
+                    <iframe src="«Асанқайғының жерге айтқан сыны» аңызы..mp4" frameborder="0" allowfullscreen></iframe>
+                    <div class="media-info">
+                        <h3>Асан қайғы Сәбитұлы</h3>
+                        <p>Асан қайғының жерге айтқан сындары</p>
+                    </div>
+                </div>
+                
+                <div class="media-item">
+                    <iframe src="Қазақ жырауларының тарихы». Жиембет жырау.mp4" frameborder="0" allowfullscreen></iframe>
+                    <div class="media-info">
+                        <h3>Жиембет жырау Бортоғашұлы</h3>
+                        <p>Жырау жайлы мәлімет</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Байланыс ақпараты</h3>
+                    <p>Email: info@qazaq-zhiraulary.kz</p>
+                    <p>Телефон: +7 777 123 4567</p>
+                    <p>Мекенжай: Алматы, Қазақстан</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Жылдам сілтемелер</h3>
+                    <ul>
+                        <li><a href="#home">Басты бет</a></li>
+                        <li><a href="#gallery">Жыраулар</a></li>
+                        <li><a href="#poems">Толғаулар</a></li>
+                        <li><a href="#media">Бейнелер</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Біздің миссиямыз</h3>
+                    <p>Қазақ жыраулары поэзиясын зерттеу, насихаттау және жаңа буынға жеткізу арқылы ұлттық рухани құндылықтарды сақтау.</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Қазақ Жыраулары Поэзиясы. Барлық құқықтар қорғалған.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Simple animation for poet cards
+        const poetCards = document.querySelectorAll('.poet-card');
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        poetCards.forEach(card => {
+            card.style.opacity = 0;
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
